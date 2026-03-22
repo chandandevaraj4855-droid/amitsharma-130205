@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ploybuds – Connecting Conversations Across Languages</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1E3D;
+  --blue: #1A4FBE;
+  --sky: #4A90E2;
+  --silver: #C8D6E5;
+  --white: #F5F8FF;
+  --accent: #FF6B35;
+  --gold: #FFB347;
+  --text: #1C2B3A;
+  --muted: #6B7E9A;
+  --card-bg: #EEF3FB;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 70px;
+  background: rgba(11,30,61,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(74,144,226,0.2);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+  color: #fff; text-decoration: none;
+}
+.nav-logo span { color: var(--sky); }
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--blue), var(--sky));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--silver); text-decoration: none;
+  font-size: 0.9rem; font-weight: 500; letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--sky); }
+.nav-cta {
+  background: var(--accent); color: #fff;
+  padding: 8px 20px; border-radius: 50px;
+  font-weight: 600; font-size: 0.85rem; text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover { background: #e55a25; transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: #fff; transition: all 0.3s; }
+
+/* ===== PAGE SYSTEM ===== */
+.page { display: none; padding-top: 70px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ===== HOME PAGE ===== */
+.hero {
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(135deg, var(--navy) 0%, #122a5a 50%, #0d2044 100%);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 5% 5%;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -20%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(74,144,226,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -10%; left: -5%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(74,144,226,0.15); border: 1px solid rgba(74,144,226,0.3);
+  color: var(--sky); padding: 6px 16px; border-radius: 50px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+  margin-bottom: 1.5rem; text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 800; color: #fff; line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .highlight {
+  background: linear-gradient(90deg, var(--sky), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.1rem; color: var(--silver);
+  line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: #fff;
+  padding: 14px 32px; border-radius: 50px;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s; border: none; cursor: pointer;
+  font-family: 'Syne', sans-serif;
+}
+.btn-primary:hover { background: #e55a25; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,107,53,0.3); }
+.btn-secondary {
+  background: transparent; color: #fff;
+  padding: 14px 32px; border-radius: 50px;
+  font-weight: 600; font-size: 1rem; text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  transition: all 0.3s; cursor: pointer; font-family: 'Syne', sans-serif;
+}
+.btn-secondary:hover { border-color: var(--sky); color: var(--sky); }
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+}
+.hero-device {
+  width: 280px; height: 280px;
+  background: linear-gradient(135deg, #1e3a6e, #0d2044);
+  border-radius: 50%;
+  border: 2px solid rgba(74,144,226,0.3);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  box-shadow: 0 0 60px rgba(74,144,226,0.2);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+.hero-device-inner {
+  font-size: 5rem; z-index: 1;
+}
+.hero-orbit {
+  position: absolute; width: 380px; height: 380px;
+  border: 1px dashed rgba(74,144,226,0.2);
+  border-radius: 50%;
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.hero-orbit-dot {
+  position: absolute; top: -6px; left: 50%;
+  width: 12px; height: 12px;
+  background: var(--sky); border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--sky);
+}
+.lang-pill {
+  position: absolute; background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; padding: 8px 16px; border-radius: 30px;
+  font-size: 0.8rem; font-weight: 600;
+}
+.lang-pill.top { top: -20px; left: 50%; transform: translateX(-50%); }
+.lang-pill.right { right: -30px; top: 40%; }
+.lang-pill.left { left: -40px; top: 60%; }
+.lang-pill.bottom { bottom: -15px; right: 20px; }
+
+/* Stats strip */
+.stats-strip {
+  background: var(--navy);
+  padding: 3rem 5%;
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2rem; text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+  background: linear-gradient(90deg, var(--sky), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { color: var(--silver); font-size: 0.9rem; margin-top: 4px; }
+
+/* Features */
+.section {
+  padding: 6rem 5%;
+}
+.section-tag {
+  display: inline-block;
+  color: var(--sky); font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 800; color: var(--navy); margin-bottom: 1rem;
+}
+.section-sub { color: var(--muted); font-size: 1.05rem; max-width: 600px; line-height: 1.7; margin-bottom: 3rem; }
+
+.features-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.feature-card {
+  background: var(--card-bg); border-radius: 20px;
+  padding: 2rem; border: 1px solid rgba(74,144,226,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(26,79,190,0.1); }
+.feature-icon {
+  width: 54px; height: 54px;
+  background: linear-gradient(135deg, var(--blue), var(--sky));
+  border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.2rem;
+}
+.feature-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, var(--navy), #1A4FBE);
+  padding: 5rem 5%; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(255,107,53,0.1) 0%, transparent 70%);
+}
+.cta-banner h2 { font-size: clamp(1.8rem,4vw,3rem); color: #fff; margin-bottom: 1rem; position: relative; }
+.cta-banner p { color: var(--silver); font-size: 1.05rem; margin-bottom: 2.5rem; position: relative; }
+
+/* ===== ABOUT PAGE ===== */
+.page-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #122a5a 100%);
+  padding: 6rem 5% 4rem;
+  text-align: center;
+}
+.page-hero h1 { font-size: clamp(2rem,5vw,3.5rem); color: #fff; margin-bottom: 1rem; }
+.page-hero p { color: var(--silver); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+.page-hero .page-tag {
+  display: inline-block; background: rgba(74,144,226,0.2);
+  color: var(--sky); padding: 5px 16px; border-radius: 30px;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.about-story {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.about-img-block {
+  background: linear-gradient(135deg, var(--card-bg), #dbe8f8);
+  border-radius: 24px; aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem; border: 1px solid rgba(74,144,226,0.15);
+}
+.about-text h2 { font-size: 2rem; color: var(--navy); margin-bottom: 1rem; }
+.about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+.values-grid {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-top: 2rem;
+}
+.value-item {
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.value-icon { font-size: 1.4rem; margin-top: 2px; flex-shrink: 0; }
+.value-item h4 { font-size: 0.95rem; color: var(--navy); margin-bottom: 3px; }
+.value-item p { font-size: 0.85rem; color: var(--muted); }
+
+.team-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+  max-width: 1000px; margin: 0 auto;
+}
+.team-card {
+  background: var(--card-bg); border-radius: 20px; padding: 2rem; text-align: center;
+  border: 1px solid rgba(74,144,226,0.1);
+}
+.team-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--sky));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin: 0 auto 1rem;
+}
+.team-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+.team-card .role { font-size: 0.85rem; color: var(--sky); font-weight: 500; margin-bottom: 0.5rem; }
+.team-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+/* ===== PRODUCTS PAGE ===== */
+.products-hero { background: linear-gradient(135deg, var(--navy) 0%, #0d2044 100%); }
+.products-grid {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.product-card {
+  background: linear-gradient(135deg, #fff, var(--card-bg));
+  border-radius: 24px; padding: 2.5rem;
+  border: 1px solid rgba(74,144,226,0.15);
+  transition: all 0.3s;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(26,79,190,0.12); }
+.product-card.featured { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.product-emoji { font-size: 4rem; margin-bottom: 1.5rem; }
+.product-card h3 { font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem; }
+.product-badge {
+  display: inline-block; background: var(--accent); color: #fff;
+  padding: 3px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 700;
+  margin-bottom: 1rem;
+}
+.product-card p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+.product-specs { list-style: none; }
+.product-specs li {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--text); font-size: 0.9rem; padding: 6px 0;
+  border-bottom: 1px solid rgba(74,144,226,0.1);
+}
+.product-specs li::before { content: '✓'; color: var(--sky); font-weight: 700; }
+.price-tag { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--blue); margin-bottom: 1rem; }
+.price-tag span { font-size: 1rem; color: var(--muted); }
+
+/* Comparison table */
+.comparison-table {
+  width: 100%; border-collapse: collapse; margin-top: 2rem;
+  border-radius: 16px; overflow: hidden;
+}
+.comparison-table th {
+  background: var(--navy); color: #fff;
+  padding: 1rem; font-family: 'Syne', sans-serif;
+  font-size: 0.9rem; text-align: left;
+}
+.comparison-table td {
+  padding: 0.9rem 1rem; border-bottom: 1px solid rgba(74,144,226,0.1);
+  font-size: 0.9rem; color: var(--text);
+}
+.comparison-table tr:nth-child(even) td { background: var(--card-bg); }
+.comparison-table td:first-child { font-weight: 600; }
+.check { color: #22c55e; font-weight: 700; }
+.cross { color: #ef4444; }
+
+/* ===== BLOG PAGE ===== */
+.blog-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.blog-card {
+  background: #fff; border-radius: 20px;
+  border: 1px solid rgba(74,144,226,0.1); overflow: hidden;
+  transition: all 0.3s;
+}
+.blog-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(26,79,190,0.1); }
+.blog-thumb {
+  height: 200px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+}
+.blog-thumb.blue { background: linear-gradient(135deg, #dce8fc, #c5d8f8); }
+.blog-thumb.orange { background: linear-gradient(135deg, #ffe0d0, #ffd0b0); }
+.blog-thumb.green { background: linear-gradient(135deg, #d0f0e0, #b5e5cc); }
+.blog-thumb.purple { background: linear-gradient(135deg, #e0d0f5, #d0bcf0); }
+.blog-thumb.teal { background: linear-gradient(135deg, #c5eef5, #a8e0ea); }
+.blog-thumb.gold { background: linear-gradient(135deg, #fdf0cc, #fce5a0); }
+.blog-content { padding: 1.5rem; }
+.blog-cat {
+  display: inline-block; color: var(--sky);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.blog-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.4; }
+.blog-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+.blog-meta { display: flex; justify-content: space-between; align-items: center; }
+.blog-date { font-size: 0.8rem; color: var(--muted); }
+.read-more { color: var(--sky); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.read-more:hover { color: var(--blue); }
+
+/* ===== CONTACT PAGE ===== */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.contact-info h2 { font-size: 2rem; color: var(--navy); margin-bottom: 1rem; }
+.contact-info p { color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+.contact-item {
+  display: flex; gap: 16px; align-items: flex-start; margin-bottom: 1.5rem;
+}
+.contact-icon {
+  width: 46px; height: 46px; background: linear-gradient(135deg, var(--blue), var(--sky));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.contact-item h4 { font-size: 0.9rem; color: var(--navy); margin-bottom: 3px; }
+.contact-item p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+.contact-form {
+  background: var(--card-bg); border-radius: 24px; padding: 2.5rem;
+  border: 1px solid rgba(74,144,226,0.1);
+}
+.contact-form h3 { font-size: 1.5rem; color: var(--navy); margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px;
+  background: #fff; border: 1.5px solid rgba(74,144,226,0.2);
+  border-radius: 12px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem; color: var(--text);
+  transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--sky);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-success {
+  display: none; text-align: center; padding: 2rem;
+  color: #22c55e; font-size: 2rem;
+}
+.form-success p { font-size: 1rem; color: var(--text); margin-top: 0.5rem; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--navy); padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  max-width: 1200px; margin: 0 auto 3rem;
+}
+.footer-brand p { color: var(--silver); font-size: 0.9rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+.footer-col h4 {
+  font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+  color: #fff; margin-bottom: 1.2rem; letter-spacing: 0.03em;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a { color: var(--silver); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--sky); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem; max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { color: var(--muted); font-size: 0.85rem; }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--silver); text-decoration: none; font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.social-link:hover { background: var(--sky); color: #fff; border-color: var(--sky); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  nav.open .nav-links {
+    display: flex; flex-direction: column; position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(11,30,61,0.98); padding: 2rem;
+    gap: 1.5rem;
+  }
+  nav.open .nav-cta { display: block; margin-top: 0.5rem; text-align: center; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-btns { justify-content: center; }
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .features-grid { grid-template-columns: 1fr; }
+  .about-story { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .product-card.featured { display: block; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 1rem; }
+}
+@media (max-width: 480px) {
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ANIMATIONS */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-logo-icon">🎧</div>
+    Ploy<span>buds</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('products')" id="nav-products">Products</a></li>
+    <li><a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('contact')">Buy Now →</a>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">🌏 Real-Time AI Translation</div>
+        <h1>Break Every <span class="highlight">Language Barrier</span> Instantly</h1>
+        <p>Ploybuds brings you AI-powered translation earbuds designed for India — supporting 138 languages in real time. Speak naturally. Understand everyone.</p>
+        <div class="hero-btns">
+          <a href="#" class="btn-primary" onclick="showPage('products')">Explore Products ↗</a>
+          <a href="#" class="btn-secondary" onclick="showPage('about')">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit"><div class="hero-orbit-dot"></div></div>
+        <div class="hero-device">
+          <div class="hero-device-inner">🎧</div>
+          <div class="lang-pill top">🇮🇳 Hindi</div>
+          <div class="lang-pill right">🇫🇷 French</div>
+          <div class="lang-pill left">🇯🇵 Japanese</div>
+          <div class="lang-pill bottom">🇩🇪 German</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div><div class="stat-num">138</div><div class="stat-label">Languages Supported</div></div>
+      <div><div class="stat-num">50K+</div><div class="stat-label">Happy Users</div></div>
+      <div><div class="stat-num">&lt;0.5s</div><div class="stat-label">Translation Speed</div></div>
+      <div><div class="stat-num">4.8★</div><div class="stat-label">Average Rating</div></div>
+    </div>
+  </div>
+
+  <section class="section" style="text-align:center;">
+    <div class="section-tag">Why Ploybuds</div>
+    <h2 class="section-title">Translation That Keeps Up With You</h2>
+    <p class="section-sub" style="margin:0 auto 3rem;">From international airports to local markets — Ploybuds makes every conversation effortless.</p>
+    <div class="features-grid fade-in">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-Time AI Translation</h3>
+        <p>Our AI translates speech in under 0.5 seconds — so natural, you'll forget you're even using technology.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>138 Languages</h3>
+        <p>From Hindi and Tamil to French and Japanese — Ploybuds covers more languages than any other earbud.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>Built for Travelers</h3>
+        <p>Offline mode, long battery life, and compact design make Ploybuds your perfect travel companion.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>India-First Design</h3>
+        <p>Designed specifically for Indian communication needs — supporting all regional languages and dialects.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Smart App Integration</h3>
+        <p>Seamlessly pairs with our iOS and Android app for custom language pairs and conversation history.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔇</div>
+        <h3>AI Noise Cancellation</h3>
+        <p>Crystal-clear audio even in busy airports, markets, or conference rooms — focus on the conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Ready to Speak Every Language?</h2>
+    <p>Join 50,000+ users connecting across cultures with Ploybuds.</p>
+    <a href="#" class="btn-primary" onclick="showPage('products')">Shop Ploybuds Now →</a>
+  </section>
+
+  <section class="section" style="background: var(--card-bg);">
+    <div style="text-align:center; max-width:700px; margin: 0 auto;">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">Loved Across India & Beyond</h2>
+    </div>
+    <div class="features-grid" style="margin-top:3rem;">
+      <div class="feature-card" style="background:#fff;">
+        <div style="font-size:1.3rem; margin-bottom:0.8rem;">⭐⭐⭐⭐⭐</div>
+        <p style="color:var(--text); font-style:italic; margin-bottom:1rem;">"Used Ploybuds during my Tokyo trip — it was like having a personal interpreter in my ear. Absolutely game-changing!"</p>
+        <div style="font-weight:600; color:var(--navy);">— Priya M., Mumbai</div>
+      </div>
+      <div class="feature-card" style="background:#fff;">
+        <div style="font-size:1.3rem; margin-bottom:0.8rem;">⭐⭐⭐⭐⭐</div>
+        <p style="color:var(--text); font-style:italic; margin-bottom:1rem;">"Our international sales team uses Ploybuds for every client meeting. The speed and accuracy are incredible."</p>
+        <div style="font-weight:600; color:var(--navy);">— Rajan K., Bangalore</div>
+      </div>
+      <div class="feature-card" style="background:#fff;">
+        <div style="font-size:1.3rem; margin-bottom:0.8rem;">⭐⭐⭐⭐⭐</div>
+        <p style="color:var(--text); font-style:italic; margin-bottom:1rem;">"The 138 language support blew my mind. Now I travel Europe without ever feeling lost or disconnected."</p>
+        <div style="font-weight:600; color:var(--navy);">— Anitha S., Delhi</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="page-about">
+  <section class="page-hero">
+    <div class="page-tag">Our Story</div>
+    <h1>Breaking Language Barriers, One Conversation at a Time</h1>
+    <p>Born in India, built for the world — Ploybuds is on a mission to make language barriers a thing of the past.</p>
+  </section>
+
+  <section class="section">
+    <div class="about-story">
+      <div class="about-img-block">🌏</div>
+      <div class="about-text">
+        <div class="section-tag">Who We Are</div>
+        <h2>From a Simple Idea to a Global Movement</h2>
+        <p>Ploybuds was founded in 2022 in Bengaluru by a team of engineers, linguists, and travelers who were tired of missing out on meaningful conversations due to language barriers.</p>
+        <p>We built the first prototype in a small apartment, testing it across 12 Indian languages. Today, Ploybuds supports 138 languages and has helped over 50,000 people connect across cultures.</p>
+        <p>Our technology is powered by a proprietary AI translation engine trained specifically on Indian languages and accents — making it the most accurate translation earbud for Indian users.</p>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div><h4>Connection</h4><p>Every person deserves to communicate freely</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🧠</div>
+            <div><h4>Innovation</h4><p>AI that listens, learns, and improves</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌱</div>
+            <div><h4>Inclusivity</h4><p>Supporting every language and dialect</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🔒</div>
+            <div><h4>Privacy</h4><p>Your conversations stay private, always</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--card-bg); text-align:center;">
+    <div class="section-tag">The Team</div>
+    <h2 class="section-title">Meet the People Behind Ploybuds</h2>
+    <div class="team-grid" style="margin-top:3rem;">
+      <div class="team-card">
+        <div class="team-avatar">👩‍💼</div>
+        <h3>Ananya Sharma</h3>
+        <div class="role">Co-Founder & CEO</div>
+        <p>Former AI researcher at IIT Delhi. Passionate about democratizing communication technology for India.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h3>Vikram Nair</h3>
+        <div class="role">Co-Founder & CTO</div>
+        <p>10+ years building real-time audio processing systems. Led engineering at Dolby India.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🔬</div>
+        <h3>Preethi Rajan</h3>
+        <div class="role">Head of AI & Languages</div>
+        <p>Linguist turned ML engineer. Fluent in 6 languages, obsessed with making AI sound human.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align:center;">
+    <div class="section-tag">Our Journey</div>
+    <h2 class="section-title">Milestones That Drive Us</h2>
+    <div class="features-grid" style="margin-top:3rem;">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#f97316,#fb923c);">📅</div>
+        <h3>2022 — Founded</h3>
+        <p>Started in Bengaluru with a 3-person team and a big dream: real-time translation for Indian travelers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">🚀</div>
+        <h3>2023 — Launch</h3>
+        <p>Launched Ploybuds v1 with 40 languages, sold out within 48 hours of pre-order opening.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:linear-gradient(135deg,#059669,#10b981);">🌟</div>
+        <h3>2024 — 50K Users</h3>
+        <p>Hit 50,000 active users and expanded to 138 languages — now the #1 translation earbud in India.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<div class="page" id="page-products">
+  <section class="page-hero products-hero">
+    <div class="page-tag">Our Products</div>
+    <h1>Translation Earbuds for Every Journey</h1>
+    <p>From casual travelers to global business professionals — Ploybuds has a solution for you.</p>
+  </section>
+
+  <section class="section">
+    <div class="products-grid">
+      <div class="product-card featured">
+        <div>
+          <div class="product-emoji">🎧</div>
+          <div class="product-badge">⭐ BESTSELLER</div>
+          <h3>Ploybuds Pro</h3>
+          <p>Our flagship AI translation earbuds. Real-time translation in 138 languages with industry-leading accuracy. Perfect for international travel, business meetings, and daily communication.</p>
+          <ul class="product-specs">
+            <li>138 languages with real-time AI translation</li>
+            <li>Sub 0.5 second translation latency</li>
+            <li>30-hour total battery life</li>
+            <li>AI noise cancellation</li>
+            <li>Offline mode (40 languages)</li>
+            <li>Works with iOS & Android app</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-tag">₹12,999 <span>/ pair</span></div>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">Free shipping · 1-year warranty · 30-day returns</p>
+          <a href="#" class="btn-primary" style="margin-bottom:1rem;" onclick="showPage('contact')">Order Now →</a>
+          <br>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:1rem;">🎁 Includes: Charging case, 3 ear tips, USB-C cable, travel pouch</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-emoji">🎵</div>
+        <div class="product-badge" style="background:var(--blue);">BEST VALUE</div>
+        <h3>Ploybuds Lite</h3>
+        <p>All the essential translation features at an accessible price. Perfect for students, occasional travelers, and first-time users.</p>
+        <ul class="product-specs">
+          <li>40 most common languages</li>
+          <li>1.5 second translation speed</li>
+          <li>20-hour battery life</li>
+          <li>Basic noise reduction</li>
+        </ul>
+        <br>
+        <div class="price-tag">₹6,499 <span>/ pair</span></div>
+        <a href="#" class="btn-primary" onclick="showPage('contact')">Order Now →</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-emoji">💼</div>
+        <div class="product-badge" style="background:#7c3aed;">ENTERPRISE</div>
+        <h3>Ploybuds Business Pack</h3>
+        <p>5-pair bundle with centralized admin dashboard, priority support, and custom vocabulary training for your industry.</p>
+        <ul class="product-specs">
+          <li>All Pro features included</li>
+          <li>Admin control panel</li>
+          <li>Custom vocabulary training</li>
+          <li>Priority 24/7 support</li>
+        </ul>
+        <br>
+        <div class="price-tag">₹54,999 <span>/ 5 pairs</span></div>
+        <a href="#" class="btn-primary" onclick="showPage('contact')">Contact Sales →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--card-bg);">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="section-tag">Compare</div>
+      <h2 class="section-title">Find Your Perfect Fit</h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Ploybuds Lite</th>
+            <th>Ploybuds Pro</th>
+            <th>Business Pack</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Languages Supported</td><td>40</td><td>138</td><td>138</td></tr>
+          <tr><td>Translation Speed</td><td>~1.5s</td><td>&lt;0.5s</td><td>&lt;0.5s</td></tr>
+          <tr><td>Battery Life</td><td>20 hrs</td><td>30 hrs</td><td>30 hrs</td></tr>
+          <tr><td>Offline Mode</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>AI Noise Cancellation</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Admin Dashboard</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+          <tr><td>Price</td><td>₹6,499</td><td>₹12,999</td><td>₹54,999 (5 pairs)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ===== BLOG ===== -->
+<div class="page" id="page-blog">
+  <section class="page-hero">
+    <div class="page-tag">Blog & Insights</div>
+    <h1>Stories, Tips & Language News</h1>
+    <p>Explore travel tips, language learning guides, product updates, and stories from our community.</p>
+  </section>
+
+  <section class="section">
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb blue">🗾</div>
+        <div class="blog-content">
+          <div class="blog-cat">Travel</div>
+          <h3>How to Travel Japan Without Speaking Japanese</h3>
+          <p>Our user Anitha shares her 10-day Japan adventure using Ploybuds — and why she never felt lost.</p>
+          <div class="blog-meta">
+            <span class="blog-date">March 15, 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb orange">🤖</div>
+        <div class="blog-content">
+          <div class="blog-cat">Technology</div>
+          <h3>How Our AI Engine Learns Your Accent</h3>
+          <p>A deep dive into the machine learning models that power Ploybuds' lightning-fast real-time translation.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Feb 28, 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb green">📚</div>
+        <div class="blog-content">
+          <div class="blog-cat">Language Learning</div>
+          <h3>Top 5 Languages Indian Travelers Should Know</h3>
+          <p>Whether it's business or leisure — these 5 languages will open the most doors for Indian globetrotters.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Feb 10, 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb purple">💼</div>
+        <div class="blog-content">
+          <div class="blog-cat">Business</div>
+          <h3>Breaking Language Barriers in Global Business Meetings</h3>
+          <p>How Ploybuds is transforming international negotiations and client relations for Indian companies.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Jan 22, 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb teal">🌏</div>
+        <div class="blog-content">
+          <div class="blog-cat">Product Update</div>
+          <h3>Ploybuds Now Supports 138 Languages — Here's What's New</h3>
+          <p>We just added 30 new languages including rare regional dialects. Read about our biggest update yet.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Jan 5, 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb gold">🧳</div>
+        <div class="blog-content">
+          <div class="blog-cat">Travel Tips</div>
+          <h3>The Ultimate Packing List for International Travel from India</h3>
+          <p>From documents to devices — everything you need for a stress-free international trip, with Ploybuds at the top.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Dec 18, 2024</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Want to Feature Your Story?</h2>
+    <p>Using Ploybuds on an adventure? We'd love to share it with the world.</p>
+    <a href="#" class="btn-primary" onclick="showPage('contact')">Get in Touch →</a>
+  </section>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="page" id="page-contact">
+  <section class="page-hero">
+    <div class="page-tag">Contact Us</div>
+    <h1>Let's Start a Conversation</h1>
+    <p>Have a question, want to place a bulk order, or just want to say hi? We'd love to hear from you.</p>
+  </section>
+
+  <section class="section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag">Get In Touch</div>
+        <h2>We're Here to Help</h2>
+        <p>Whether you're a curious traveler, a business looking for bulk orders, or a journalist — our team responds within 24 hours.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><h4>Email Us</h4><p>hello@ploybuds.in</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><h4>Call Us</h4><p>+91 80 4567 8901</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>Visit Us</h4><p>12th Floor, Prestige Tech Park, Whitefield, Bengaluru — 560066</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div><h4>Support Hours</h4><p>Monday–Saturday, 9AM–7PM IST</p></div>
+        </div>
+        <div style="margin-top:2rem;">
+          <h4 style="color:var(--navy); margin-bottom:1rem; font-family:'Syne',sans-serif;">Follow Us</h4>
+          <div class="social-links" style="justify-content:flex-start;">
+            <a href="#" class="social-link">𝕏</a>
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">📸</a>
+            <a href="#" class="social-link">▶️</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Priya">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="priya@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>What are you reaching out about?</label>
+          <select>
+            <option>Product Enquiry</option>
+            <option>Bulk / Business Order</option>
+            <option>Technical Support</option>
+            <option>Partnership</option>
+            <option>Press / Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitForm()">Send Message →</button>
+        <div class="form-success" id="formSuccess">
+          ✅
+          <p>Thanks! We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#" onclick="showPage('home')" style="color:#fff; text-decoration:none; font-size:1.3rem;">
+        <div class="nav-logo-icon">🎧</div>
+        Ploy<span style="color:var(--sky);">buds</span>
+      </a>
+      <p>AI-powered translation earbuds designed for India. Breaking language barriers since 2022.</p>
+      <div class="social-links" style="margin-top:1.5rem;">
+        <a href="#" class="social-link">𝕏</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('products')">Ploybuds Pro</a></li>
+        <li><a href="#" onclick="showPage('products')">Ploybuds Lite</a></li>
+        <li><a href="#" onclick="showPage('products')">Business Pack</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Ploybuds Technologies Pvt. Ltd. · Made with ❤️ in Bengaluru, India</p>
+    <p style="color:var(--muted); font-size:0.8rem;">Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const nav = document.getElementById('mainNav');
+  nav.classList.remove('open');
+  observeFadeIns();
+}
+
+function toggleNav() {
+  document.getElementById('mainNav').classList.toggle('open');
+}
+
+function submitForm() {
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+function observeFadeIns() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+window.addEventListener('load', observeFadeIns);
+</script>
+</body>
+</html>
